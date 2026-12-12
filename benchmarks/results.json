@@ -1,0 +1,60 @@
+{
+  "seed": 42,
+  "trials": 300,
+  "results": [
+    {
+      "mode": "isolated",
+      "scenario": "standard",
+      "trials": 300,
+      "accuracy": 0.81,
+      "mean_rounds": 1.0,
+      "mean_messages": 0.0,
+      "consensus_rate": 0.674
+    },
+    {
+      "mode": "result",
+      "scenario": "standard",
+      "trials": 300,
+      "accuracy": 0.99,
+      "mean_rounds": 2.0,
+      "mean_messages": 5.0,
+      "consensus_rate": 0.7633333333333333
+    },
+    {
+      "mode": "thought",
+      "scenario": "standard",
+      "trials": 300,
+      "accuracy": 0.9866666666666667,
+      "mean_rounds": 2.0,
+      "mean_messages": 20.313333333333333,
+      "consensus_rate": 1.0
+    },
+    {
+      "mode": "isolated",
+      "scenario": "poisoned",
+      "trials": 300,
+      "accuracy": 0.6393333333333334,
+      "mean_rounds": 1.0,
+      "mean_messages": 0.0,
+      "consensus_rate": 0.7153333333333333
+    },
+    {
+      "mode": "result",
+      "scenario": "poisoned",
+      "trials": 300,
+      "accuracy": 0.9466666666666667,
+      "mean_rounds": 2.0,
+      "mean_messages": 5.0,
+      "consensus_rate": 0.39
+    },
+    {
+      "mode": "thought",
+      "scenario": "poisoned",
+      "trials": 300,
+      "accuracy": 0.98,
+      "mean_rounds": 3.0,
+      "mean_messages": 39.276666666666664,
+      "consensus_rate": 1.0
+    }
+  ]
+}
