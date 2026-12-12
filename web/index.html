@@ -1,1 +1,93 @@
-<!doctype html><meta charset="utf-8"><title>Thought Protocol</title><p>Demo coming in Slice C.</p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thought Protocol — agents sharing reasoning</title>
+<meta name="description" content="Interactive simulation of the Thought Protocol: agents publish hypotheses, evidence, endorsements, challenges and retractions; consensus emerges from pooled log-odds confidence.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%231d4ed8'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23ffffff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="thought.css">
+</head>
+<body>
+<a class="skip" href="#controls">Skip to controls</a>
+
+<header class="masthead">
+  <h1>Thought Protocol</h1>
+  <p class="tagline">Agents share reasoning, not just results. Hypotheses, evidence,
+  endorsements, challenges and retractions are protocol messages; consensus is
+  pooled confidence in log-odds space.</p>
+  <p class="honest" role="note">Simulation mirroring the protocol rules — programmatic agents, no LLM.
+  Deterministic scripted scenario (seed 42), so every run and screenshot is identical.
+  Confidence is a pooling score, not a calibrated probability.</p>
+</header>
+
+<div id="loading" class="loading" role="status" aria-live="polite">
+  <span class="spinner" aria-hidden="true"></span> Loading simulation…
+</div>
+
+<main id="app" hidden>
+  <section id="controls" class="controls" aria-label="Simulation controls">
+    <fieldset class="scenario">
+      <legend>Scenario</legend>
+      <label><input type="radio" name="scenario" value="standard" checked> Standard</label>
+      <label><input type="radio" name="scenario" value="poisoned"> Poisoned agent</label>
+    </fieldset>
+    <div class="buttons">
+      <button type="button" id="btn-step">Step ▸</button>
+      <button type="button" id="btn-play" aria-pressed="false">Play</button>
+      <button type="button" id="btn-reset">Reset</button>
+    </div>
+    <p class="progress" id="progress" aria-live="polite">Step 0 of 0 — press Step or Play.</p>
+  </section>
+
+  <div class="layout">
+    <section class="stage-card" aria-label="Agent network">
+      <h2>Agents and the candidate board</h2>
+      <svg id="stage" viewBox="0 0 760 520" role="img"
+           aria-label="Five agents arranged around a central candidate board. Thoughts travel between agents and the board as labelled packets.">
+        <g id="links" aria-hidden="true"></g>
+        <g id="board"></g>
+        <g id="agents"></g>
+        <g id="packets" aria-hidden="true"></g>
+      </svg>
+      <ul class="legend" aria-label="Thought kinds">
+        <li><span class="swatch kind-hypothesis" aria-hidden="true">●</span> hypothesis</li>
+        <li><span class="swatch kind-evidence" aria-hidden="true">■</span> evidence</li>
+        <li><span class="swatch kind-endorsement" aria-hidden="true">▲</span> endorsement</li>
+        <li><span class="swatch kind-challenge" aria-hidden="true">◆</span> challenge</li>
+        <li><span class="swatch kind-retraction" aria-hidden="true">✕</span> retraction</li>
+      </ul>
+      <p class="stage-note">Kinds differ by shape and word label, not colour alone.
+      In the poisoned scenario, Agent E pushes a wrong candidate with fabricated
+      evidence, is challenged by the others, and retracts — watch the wrong
+      candidate's bar collapse back to neutral.</p>
+    </section>
+
+    <section class="panel" aria-label="Candidate confidence">
+      <h2>Pooled confidence per candidate</h2>
+      <p class="panel-note">Prior 0.50 (neutral). Each active hypothesis/evidence
+      thought adds its log-odds; endorsements and challenges adjust the thought
+      they target; retracted thoughts and their dependents drop out entirely.</p>
+      <div id="bars"></div>
+      <p id="consensus-status" class="consensus" role="status">No consensus yet — no thoughts published.</p>
+    </section>
+  </div>
+
+  <section class="log-card" aria-label="Event log">
+    <h2>Event log</h2>
+    <ol id="log" class="log" aria-live="polite"></ol>
+    <p id="log-empty" class="log-empty">Nothing published yet. Step through the scenario to publish thoughts one at a time.</p>
+  </section>
+
+  <footer class="foot">
+    <p>Rules implemented here mirror <code>SPEC.md</code>: log-odds pooling, neutral 0.5,
+    challenge/endorse adjustments, retraction propagation to dependents, consensus
+    threshold 0.80. No transport, identity, or authentication in v1 — author names
+    are labels. Toy problem, synthetic clues.</p>
+  </footer>
+</main>
+
+<noscript><p class="noscript">This demo needs JavaScript to run the simulation. The protocol itself is specified in SPEC.md in the repository.</p></noscript>
+<script src="thought.js"></script>
+</body>
+</html>
